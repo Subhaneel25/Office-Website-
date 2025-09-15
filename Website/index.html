@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Data Hub (Local Server)</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a more polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .spinner {
+            border-top-color: #3498db;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="app" class="container mx-auto p-4 md:p-8 max-w-7xl">
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl font-bold text-gray-900">Office Data Hub</h1>
+            <p class="text-lg text-gray-600 mt-2">Locally Hosted Data Management</p>
+        </header>
+
+        <!-- Main Menu View -->
+        <div id="main-menu">
+            <h2 class="text-2xl font-semibold text-center mb-6">Choose a section</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Student Data Entry Card -->
+                <div id="go-to-student-data" class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer text-center">
+                    <i class="fas fa-user-graduate fa-3x text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Student Data Entry</h3>
+                    <p class="text-gray-600 mt-2">Log student information and project details.</p>
+                </div>
+                <!-- Attendance Register Card -->
+                <div id="go-to-attendance" class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer text-center">
+                    <i class="fas fa-clipboard-user fa-3x text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Attendance Register</h3>
+                    <p class="text-gray-600 mt-2">Mark and manage student attendance.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Data View (Initially hidden) -->
+        <div id="student-data-view" class="hidden">
+            <button class="back-to-menu mb-6 bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-md hover:bg-gray-300 transition duration-200"><i class="fas fa-arrow-left mr-2"></i>Back to Menu</button>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Student Data Entry Form Section -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white p-6 rounded-xl shadow-lg h-full">
+                        <h2 class="text-2xl font-semibold mb-5 border-b pb-3 text-gray-800 flex items-center"><i class="fas fa-plus-circle mr-3 text-blue-500"></i>Add Student Entry</h2>
+                        <form id="student-data-form" class="space-y-4">
+                            <div>
+                                <label for="student-name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                                <input type="text" id="student-name" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., John Doe">
+                            </div>
+                            <div>
+                                <label for="student-class" class="block text-sm font-medium text-gray-700 mb-1">Class</label>
+                                <select id="student-class" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                    <option value="" disabled selected>Select a Class</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="12">12</option>
+                                    <option value="Repeaters">Repeaters</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="student-batch" class="block text-sm font-medium text-gray-700 mb-1">Batch</label>
+                                <select id="student-batch" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                    <option value="" disabled selected>Select a Batch</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="student-rollno" class="block text-sm font-medium text-gray-700 mb-1">Roll No.</label>
+                                <input type="number" id="student-rollno" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., 25">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition shadow-md"><i class="fas fa-save mr-2"></i>Submit Data</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Student Data Display Section -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-6 rounded-xl shadow-lg h-full">
+                        <div class="flex flex-col md:flex-row justify-between items-center mb-5 border-b pb-3">
+                            <h2 class="text-2xl font-semibold text-gray-800 mb-3 md:mb-0 flex items-center"><i class="fas fa-database mr-3 text-blue-500"></i>Submitted Student Data</h2>
+                            <button id="export-filtered-student-btn" class="w-full md:w-auto bg-green-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition shadow-md disabled:bg-gray-400"><i class="fas fa-file-excel mr-2"></i>Export Filtered Data</button>
+                        </div>
+                        <div id="student-status-indicator" class="mb-4 p-3 rounded-md text-sm font-medium"></div>
+                        <!-- Filters -->
+                        <div class="flex flex-col md:flex-row gap-4 mb-4 items-end">
+                            <div>
+                                <label for="filter-student-class" class="block text-sm font-medium text-gray-700">Filter by Class</label>
+                                <select id="filter-student-class" class="mt-1 block w-full md:w-auto pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md bg-white">
+                                    <option value="All">All Classes</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="12">12</option>
+                                    <option value="Repeaters">Repeaters</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filter-student-batch" class="block text-sm font-medium text-gray-700">Filter by Batch</label>
+                                <select id="filter-student-batch" class="mt-1 block w-full md:w-auto pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md bg-white">
+                                    <option value="All">All Batches</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <div id="student-loader" class="text-center py-10"><div class="spinner w-12 h-12 rounded-full border-4 border-gray-200 mx-auto"></div><p class="mt-4">Loading data...</p></div>
+                            <table id="student-data-table" class="min-w-full divide-y divide-gray-200 hidden"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Student Name</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Class</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Batch</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Roll No.</th></tr></thead><tbody id="student-table-body" class="bg-white divide-y divide-gray-200"></tbody></table>
+                            <div id="student-empty-state" class="text-center py-10 hidden"><i class="fas fa-folder-open fa-3x text-gray-400"></i><p class="mt-4">No student records found.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance View (Initially hidden) -->
+        <div id="attendance-view" class="hidden">
+            <button class="back-to-menu mb-6 bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-md hover:bg-gray-300 transition duration-200"><i class="fas fa-arrow-left mr-2"></i>Back to Menu</button>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                 <!-- Attendance Taking Form Section -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white p-6 rounded-xl shadow-lg h-full">
+                        <h2 class="text-2xl font-semibold mb-5 border-b pb-3 text-gray-800 flex items-center"><i class="fas fa-user-check mr-3 text-green-500"></i>Take Attendance</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="att-class-select" class="block text-sm font-medium text-gray-700 mb-1">Class</label>
+                                <select id="att-class-select" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500 bg-white">
+                                    <option value="" disabled selected>Select a Class</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="12">12</option>
+                                    <option value="Repeaters">Repeaters</option>
+                                </select>
+                            </div>
+                             <div>
+                                <label for="att-batch-select" class="block text-sm font-medium text-gray-700 mb-1">Batch</label>
+                                <select id="att-batch-select" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500 bg-white">
+                                    <option value="" disabled selected>Select a Batch</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="att-date" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                                <input type="date" id="att-date" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div id="attendance-student-list" class="space-y-2 max-h-60 overflow-y-auto border p-3 rounded-md bg-gray-50">
+                                <p class="text-gray-500 text-center">Please select a class and batch to see the student list.</p>
+                            </div>
+                            <button id="submit-class-attendance" class="w-full bg-green-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition shadow-md disabled:bg-gray-400" disabled><i class="fas fa-check-circle mr-2"></i>Submit Attendance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Data Display Section -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-6 rounded-xl shadow-lg h-full">
+                        <div class="flex flex-col md:flex-row justify-between items-center mb-5 border-b pb-3">
+                            <h2 class="text-2xl font-semibold text-gray-800 mb-3 md:mb-0 flex items-center"><i class="fas fa-list-alt mr-3 text-green-500"></i>Past Attendance Records</h2>
+                            <button id="export-attendance-btn" class="w-full md:w-auto bg-green-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition shadow-md disabled:bg-gray-400"><i class="fas fa-file-excel mr-2"></i>Export Filtered Records</button>
+                        </div>
+                        <div id="attendance-status-indicator" class="mb-4 p-3 rounded-md text-sm font-medium"></div>
+                        <!-- Filters -->
+                        <div class="flex flex-col md:flex-row gap-4 mb-4 items-end">
+                            <div>
+                                <label for="filter-att-class" class="block text-sm font-medium text-gray-700">Filter by Class</label>
+                                <select id="filter-att-class" class="mt-1 block w-full md:w-auto pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm rounded-md bg-white">
+                                    <option value="All">All Classes</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="12">12</option>
+                                    <option value="Repeaters">Repeaters</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filter-att-batch" class="block text-sm font-medium text-gray-700">Filter by Batch</label>
+                                <select id="filter-att-batch" class="mt-1 block w-full md:w-auto pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm rounded-md bg-white">
+                                    <option value="All">All Batches</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filter-att-date" class="block text-sm font-medium text-gray-700">Filter by Date</label>
+                                <input type="date" id="filter-att-date" class="mt-1 block w-full pl-3 pr-2 py-2 text-base border-gray-300 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm rounded-md">
+                            </div>
+                             <div>
+                                <button id="clear-date-filter" class="px-4 py-2 text-sm bg-gray-200 hover:bg-gray-300 rounded-md font-semibold">Clear Date</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <div id="attendance-loader" class="text-center py-10"><div class="spinner w-12 h-12 rounded-full border-4 border-gray-200 mx-auto"></div><p class="mt-4">Loading data...</p></div>
+                            <table id="attendance-table" class="min-w-full divide-y divide-gray-200 hidden"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Student Name</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Class</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Batch</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Roll No.</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th></tr></thead><tbody id="attendance-table-body" class="bg-white divide-y divide-gray-200"></tbody></table>
+                            <div id="attendance-empty-state" class="text-center py-10 hidden"><i class="fas fa-folder-open fa-3x text-gray-400"></i><p class="mt-4">No attendance records found.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notification" class="fixed top-5 right-5 bg-green-500 text-white py-3 px-5 rounded-lg shadow-xl transform translate-x-full transition-transform duration-500 ease-in-out">
+        <p id="notification-message"></p>
+    </div>
+
+    <script>
+        // =================================================================
+        // --- IMPORTANT: CONFIGURE YOUR LOCAL SERVER ADDRESS HERE ---
+        // =================================================================
+        const SERVER_CONFIG = {
+            // Replace 'localhost' with your server's static IP address 
+            // if accessing from other computers on your network (e.g., '192.168.1.50')
+            ip: 'localhost', 
+            port: 3000 // The port your Node.js server is running on
+        };
+        const API_BASE_URL = `http://${SERVER_CONFIG.ip}:${SERVER_CONFIG.port}/api`;
+        // =================================================================
+
+        let studentDataCache = [];
+        let attendanceDataCache = [];
+
+        // --- VIEW ELEMENTS ---
+        const mainMenu = document.getElementById('main-menu');
+        const studentDataView = document.getElementById('student-data-view');
+        const attendanceView = document.getElementById('attendance-view');
+        const studentStatusIndicator = document.getElementById('student-status-indicator');
+        const attendanceStatusIndicator = document.getElementById('attendance-status-indicator');
+
+        // --- NAVIGATION ---
+        document.getElementById('go-to-student-data').addEventListener('click', () => switchView('student-data'));
+        document.getElementById('go-to-attendance').addEventListener('click', () => switchView('attendance'));
+        document.querySelectorAll('.back-to-menu').forEach(btn => btn.addEventListener('click', () => switchView('menu')));
+
+        function switchView(viewName) {
+            mainMenu.classList.add('hidden');
+            studentDataView.classList.add('hidden');
+            attendanceView.classList.add('hidden');
+            
+            if (viewName === 'student-data') {
+                studentDataView.classList.remove('hidden');
+                fetchAndDisplayStudentData();
+            } else if (viewName === 'attendance') {
+                attendanceView.classList.remove('hidden');
+                // Fetch student data first as it's needed for taking attendance
+                fetchAndDisplayStudentData().then(() => {
+                    fetchAndDisplayAttendanceData();
+                });
+            } else {
+                mainMenu.classList.remove('hidden');
+            }
+        }
+        
+        // --- HEALTH CHECK for server connection ---
+        async function checkServerStatus(indicatorElement) {
+            try {
+                const response = await fetch(`http://${SERVER_CONFIG.ip}:${SERVER_CONFIG.port}/api/health`);
+                 if (!response.ok) throw new Error('Server not reachable');
+                indicatorElement.innerHTML = `<i class="fas fa-check-circle mr-2 text-green-500"></i>Connected to local server.`;
+                indicatorElement.className = 'mb-4 p-3 rounded-md text-sm font-medium bg-green-100 text-green-800';
+            } catch (error) {
+                indicatorElement.innerHTML = `<i class="fas fa-exclamation-triangle mr-2 text-red-500"></i>Connection Error: Cannot reach local server at ${API_BASE_URL}. Ensure the backend is running.`;
+                 indicatorElement.className = 'mb-4 p-3 rounded-md text-sm font-medium bg-red-100 text-red-800';
+            }
+        }
+
+
+        // ===================================
+        // --- STUDENT DATA SECTION ---
+        // ===================================
+        const studentForm = document.getElementById('student-data-form');
+        const studentTableBody = document.getElementById('student-table-body');
+        const exportStudentBtn = document.getElementById('export-filtered-student-btn');
+        const filterClass = document.getElementById('filter-student-class');
+        const filterBatch = document.getElementById('filter-student-batch');
+
+        function renderStudentTable() {
+            const ui = { loader: document.getElementById('student-loader'), table: document.getElementById('student-data-table'), empty: document.getElementById('student-empty-state'), tbody: studentTableBody };
+            const selectedClass = filterClass.value;
+            const selectedBatch = filterBatch.value;
+
+            const filteredData = studentDataCache.filter(student => {
+                const classMatch = selectedClass === 'All' || student.class === selectedClass;
+                const batchMatch = selectedBatch === 'All' || student.batch === selectedBatch;
+                return classMatch && batchMatch;
+            });
+            
+            ui.tbody.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                showEmptyState(ui);
+            } else {
+                filteredData.sort((a, b) => a.rollNo - b.rollNo);
+                filteredData.forEach(data => {
+                    const row = ui.tbody.insertRow();
+                    row.className = "hover:bg-gray-50";
+                    row.innerHTML = `<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${escapeHTML(data.name)}</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${escapeHTML(data.class)}</td><td class="px-6 py-4 text-sm text-gray-500">${escapeHTML(data.batch)}</td><td class="px-6 py-4 text-sm text-gray-500">${data.rollNo}</td>`;
+                });
+                showTable(ui);
+            }
+            exportStudentBtn.disabled = filteredData.length === 0;
+        }
+
+        async function fetchAndDisplayStudentData() {
+            await checkServerStatus(studentStatusIndicator); // Check connection status
+            const ui = { loader: document.getElementById('student-loader'), table: document.getElementById('student-data-table'), empty: document.getElementById('student-empty-state') };
+            showLoader(ui);
+            try {
+                const response = await fetch(`${API_BASE_URL}/students`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                studentDataCache = await response.json();
+                renderStudentTable();
+            } catch (error) {
+                console.error("Error fetching student data:", error);
+                showNotification("Error fetching student data.", "error");
+                showEmptyState(ui);
+                studentDataCache = []; // Clear cache on error
+            }
+        }
+        
+        filterClass.addEventListener('change', renderStudentTable);
+        filterBatch.addEventListener('change', renderStudentTable);
+
+        studentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = { 
+                name: studentForm['student-name'].value, 
+                class: studentForm['student-class'].value, 
+                batch: studentForm['student-batch'].value, 
+                rollNo: parseInt(studentForm['student-rollno'].value), 
+            };
+            try {
+                const response = await fetch(`${API_BASE_URL}/students`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                if (!response.ok) throw new Error('Server returned an error.');
+
+                showNotification("Student data submitted!", "success");
+                studentForm.reset();
+                fetchAndDisplayStudentData(); // Refresh data
+            } catch (error) { 
+                console.error("Error adding student:", error); 
+                showNotification("Failed to submit data.", "error"); 
+            }
+        });
+
+        exportStudentBtn.addEventListener('click', () => {
+            const selectedClass = filterClass.value;
+            const selectedBatch = filterBatch.value;
+            const filteredData = studentDataCache.filter(student => 
+                (selectedClass === 'All' || student.class === selectedClass) &&
+                (selectedBatch === 'All' || student.batch === selectedBatch)
+            );
+            const filename = `class_${selectedClass}_batch_${selectedBatch}_export.csv`.toLowerCase().replace(/ /g, '_');
+            exportToCsv(filename, filteredData, ['Name', 'Class', 'Batch', 'Roll No.'], ['name', 'class', 'batch', 'rollNo']);
+        });
+
+        // ===================================
+        // --- ATTENDANCE SECTION ---
+        // ===================================
+        const attendanceClassSelect = document.getElementById('att-class-select');
+        const attendanceBatchSelect = document.getElementById('att-batch-select');
+        const attendanceDateInput = document.getElementById('att-date');
+        const studentListContainer = document.getElementById('attendance-student-list');
+        const submitClassAttendanceBtn = document.getElementById('submit-class-attendance');
+        const attendanceTableBody = document.getElementById('attendance-table-body');
+        const exportAttendanceBtn = document.getElementById('export-attendance-btn');
+        const filterAttClass = document.getElementById('filter-att-class');
+        const filterAttBatch = document.getElementById('filter-att-batch');
+        const filterAttDate = document.getElementById('filter-att-date');
+        const clearDateFilterBtn = document.getElementById('clear-date-filter');
+        
+        attendanceDateInput.value = new Date().toISOString().split('T')[0];
+
+        function generateAttendanceSheet() {
+            const selectedClass = attendanceClassSelect.value;
+            const selectedBatch = attendanceBatchSelect.value;
+
+            if (!selectedClass || !selectedBatch) {
+                studentListContainer.innerHTML = `<p class="text-gray-500 text-center">Please select a class and batch.</p>`;
+                submitClassAttendanceBtn.disabled = true;
+                return;
+            }
+
+            const students = studentDataCache.filter(s => s.class === selectedClass && s.batch === selectedBatch);
+            students.sort((a, b) => a.rollNo - b.rollNo);
+
+            if (students.length === 0) {
+                studentListContainer.innerHTML = `<p class="text-gray-500 text-center">No students found for this class and batch. Please add them in the 'Student Data Entry' section.</p>`;
+                submitClassAttendanceBtn.disabled = true;
+                return;
+            }
+
+            studentListContainer.innerHTML = students.map(student => `
+                <div class="flex items-center justify-between p-2 rounded-md hover:bg-gray-100" data-student-id="${student.id}" data-student-name="${escapeHTML(student.name)}" data-roll-no="${student.rollNo}" data-class="${escapeHTML(student.class)}" data-batch="${escapeHTML(student.batch)}">
+                    <span class="text-sm font-medium text-gray-800">${student.rollNo}. ${escapeHTML(student.name)}</span>
+                    <div class="flex items-center gap-x-3">
+                        <label class="flex items-center text-sm cursor-pointer"><input type="radio" name="att-status-${student.id}" value="Present" class="form-radio h-4 w-4 text-green-600" checked><span class="ml-2 text-green-700 font-semibold">Present</span></label>
+                        <label class="flex items-center text-sm cursor-pointer"><input type="radio" name="att-status-${student.id}" value="Absent" class="form-radio h-4 w-4 text-red-600"><span class="ml-2 text-red-700 font-semibold">Absent</span></label>
+                    </div>
+                </div>
+            `).join('');
+            submitClassAttendanceBtn.disabled = false;
+        }
+
+        attendanceClassSelect.addEventListener('change', generateAttendanceSheet);
+        attendanceBatchSelect.addEventListener('change', generateAttendanceSheet);
+        filterAttClass.addEventListener('change', renderAttendanceTable);
+        filterAttBatch.addEventListener('change', renderAttendanceTable);
+        filterAttDate.addEventListener('change', renderAttendanceTable);
+        clearDateFilterBtn.addEventListener('click', () => { filterAttDate.value = ''; renderAttendanceTable(); });
+
+        submitClassAttendanceBtn.addEventListener('click', async () => {
+            const date = attendanceDateInput.value;
+            if (!date) {
+                showNotification("Please select a date first.", "error");
+                return;
+            }
+            
+            const studentRows = studentListContainer.querySelectorAll('[data-student-id]');
+            if(studentRows.length === 0) {
+                 showNotification("No students to submit attendance for.", "error");
+                return;
+            }
+
+            const attendanceRecords = Array.from(studentRows).map(row => ({
+                studentId: row.dataset.studentId,
+                studentName: row.dataset.studentName,
+                rollNo: parseInt(row.dataset.rollNo),
+                class: row.dataset.class,
+                batch: row.dataset.batch,
+                date: date,
+                status: row.querySelector(`input[name="att-status-${row.dataset.studentId}"]:checked`).value
+            }));
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/attendance`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(attendanceRecords)
+                });
+                if (!response.ok) throw new Error('Server returned an error.');
+                showNotification(`Attendance for ${attendanceRecords.length} students submitted!`, 'success');
+                fetchAndDisplayAttendanceData(); // Refresh table
+            } catch (error) {
+                console.error("Error submitting attendance: ", error);
+                showNotification("Failed to submit attendance.", "error");
+            }
+        });
+
+        function renderAttendanceTable() {
+            const ui = { loader: document.getElementById('attendance-loader'), table: document.getElementById('attendance-table'), empty: document.getElementById('attendance-empty-state'), tbody: attendanceTableBody };
+            const selectedClass = filterAttClass.value;
+            const selectedBatch = filterAttBatch.value;
+            const selectedDate = filterAttDate.value;
+
+            const filteredData = attendanceDataCache.filter(record => 
+                (selectedClass === 'All' || record.class === selectedClass) &&
+                (selectedBatch === 'All' || record.batch === selectedBatch) &&
+                (!selectedDate || record.date === selectedDate)
+            );
+
+            ui.tbody.innerHTML = '';
+            if (filteredData.length === 0) {
+                showEmptyState(ui);
+            } else {
+                filteredData.sort((a,b) => (b.date > a.date) ? 1 : ((a.date > b.date) ? -1 : a.rollNo - b.rollNo));
+                filteredData.forEach(data => {
+                    const row = ui.tbody.insertRow();
+                    row.className = "hover:bg-gray-50";
+                    row.innerHTML = `<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${escapeHTML(data.studentName)}</td><td class="px-6 py-4 text-sm text-gray-500">${escapeHTML(data.class)}</td><td class="px-6 py-4 text-sm text-gray-500">${escapeHTML(data.batch)}</td><td class="px-6 py-4 text-sm text-gray-500">${data.rollNo}</td><td class="px-6 py-4 text-sm text-gray-500">${data.date}</td><td class="px-6 py-4 text-sm font-semibold ${data.status === 'Present' ? 'text-green-600' : 'text-red-600'}">${escapeHTML(data.status)}</td>`;
+                });
+                showTable(ui);
+            }
+            exportAttendanceBtn.disabled = filteredData.length === 0;
+        }
+
+        async function fetchAndDisplayAttendanceData() {
+            await checkServerStatus(attendanceStatusIndicator);
+            const ui = { loader: document.getElementById('attendance-loader'), table: document.getElementById('attendance-table'), empty: document.getElementById('attendance-empty-state') };
+            showLoader(ui);
+            try {
+                const response = await fetch(`${API_BASE_URL}/attendance`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                attendanceDataCache = await response.json();
+                renderAttendanceTable();
+            } catch (error) {
+                console.error("Error fetching attendance data:", error);
+                showNotification("Error fetching attendance data.", "error");
+                showEmptyState(ui);
+                attendanceDataCache = [];
+            }
+        }
+        
+        exportAttendanceBtn.addEventListener('click', () => {
+            const selectedClass = filterAttClass.value;
+            const selectedBatch = filterAttBatch.value;
+            const selectedDate = filterAttDate.value;
+            const filteredData = attendanceDataCache.filter(record => 
+                (selectedClass === 'All' || record.class === selectedClass) &&
+                (selectedBatch === 'All' || record.batch === selectedBatch) &&
+                (!selectedDate || record.date === selectedDate)
+            );
+            const dateString = selectedDate ? `_date_${selectedDate}` : '';
+            const filename = `attendance_class_${selectedClass}_batch_${selectedBatch}${dateString}_export.csv`.toLowerCase().replace(/ /g, '_');
+            exportToCsv(filename, filteredData, ['Name', 'Class', 'Batch', 'Roll No.', 'Date', 'Status'], ['studentName', 'class', 'batch', 'rollNo', 'date', 'status']);
+        });
+
+        // --- GENERIC HELPER FUNCTIONS ---
+        function exportToCsv(filename, data, headers, fields) {
+            if (data.length === 0) { showNotification("No data to export.", "error"); return; }
+            let csvContent = "data:text/csv;charset=utf-8," + headers.join(",") + "\r\n";
+            data.forEach(item => {
+                const row = fields.map(field => `"${String(item[field] || '').replace(/"/g, '""')}"`);
+                csvContent += row.join(',') + "\r\n";
+            });
+            const link = document.createElement("a");
+            link.setAttribute("href", encodeURI(csvContent));
+            link.setAttribute("download", `${filename.split('.')[0]}_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function showLoader(ui) { ui.loader.classList.remove('hidden'); ui.table.classList.add('hidden'); ui.empty.classList.add('hidden'); }
+        function showTable(ui) { ui.loader.classList.add('hidden'); ui.table.classList.remove('hidden'); ui.empty.classList.add('hidden'); }
+        function showEmptyState(ui) { ui.loader.classList.add('hidden'); ui.table.classList.add('hidden'); ui.empty.classList.remove('hidden'); }
+        
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notification-message');
+        function showNotification(message, type = 'success') {
+            notificationMessage.textContent = message;
+            notification.className = 'fixed top-5 right-5 text-white py-3 px-5 rounded-lg shadow-xl transform transition-transform duration-500 ease-in-out';
+            notification.classList.add(type === 'error' ? 'bg-red-500' : 'bg-green-500');
+            notification.classList.remove('translate-x-full');
+            setTimeout(() => { notification.classList.add('translate-x-full'); }, 3000);
+        }
+
+        function escapeHTML(str) { return String(str || '').replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'})[m]); }
+    
+        // Initial call
+        switchView('menu');
+    </script>
+
+</body>
+</html>
+
